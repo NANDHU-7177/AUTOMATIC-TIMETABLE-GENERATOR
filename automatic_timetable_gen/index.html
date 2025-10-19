@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Advanced College Timetable Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Automated College Timetable Generator</h1>
+    <form id="timetableForm" autocomplete="off">
+      <h2>Input Course Details</h2>
+      <label>
+        Course Name:
+        <input type="text" id="courseName" placeholder="Enter course name" required />
+      </label>
+      <label>
+        Professor:
+        <input type="text" id="professor" placeholder="Enter professor name" required />
+      </label>
+      <label>
+        Day:
+        <select id="day">
+          <option value="Monday">Monday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Wednesday">Wednesday</option>
+          <option value="Thursday">Thursday</option>
+          <option value="Friday">Friday</option>
+        </select>
+      </label>
+      <label>
+        Time Slot:
+        <select id="timeSlot">
+          <option value="9AM">09:00 - 10:00</option>
+          <option value="10AM">10:00 - 11:00</option>
+          <option value="11AM">11:00 - 12:00</option>
+          <option value="12PM">12:00 - 13:00</option>
+        </select>
+      </label>
+      <button type="button" id="addClassBtn">Add Class</button>
+      <button type="button" id="autoFillBtn">Auto Schedule</button>
+    </form>
+    <section>
+      <h2>Generated Timetable</h2>
+      <div id="timetableContainer">
+        <table id="timetable" draggable="true">
+          <thead>
+            <tr>
+              <th>Time\Day</th>
+              <th>Monday</th>
+              <th>Tuesday</th>
+              <th>Wednesday</th>
+              <th>Thursday</th>
+              <th>Friday</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>09:00 - 10:00</td>
+              <td data-day="Monday" data-slot="9AM" class="droppable"></td>
+              <td data-day="Tuesday" data-slot="9AM" class="droppable"></td>
+              <td data-day="Wednesday" data-slot="9AM" class="droppable"></td>
+              <td data-day="Thursday" data-slot="9AM" class="droppable"></td>
+              <td data-day="Friday" data-slot="9AM" class="droppable"></td>
+            </tr>
+            <tr>
+              <td>10:00 - 11:00</td>
+              <td data-day="Monday" data-slot="10AM" class="droppable"></td>
+              <td data-day="Tuesday" data-slot="10AM" class="droppable"></td>
+              <td data-day="Wednesday" data-slot="10AM" class="droppable"></td>
+              <td data-day="Thursday" data-slot="10AM" class="droppable"></td>
+              <td data-day="Friday" data-slot="10AM" class="droppable"></td>
+            </tr>
+            <tr>
+              <td>11:00 - 12:00</td>
+              <td data-day="Monday" data-slot="11AM" class="droppable"></td>
+              <td data-day="Tuesday" data-slot="11AM" class="droppable"></td>
+              <td data-day="Wednesday" data-slot="11AM" class="droppable"></td>
+              <td data-day="Thursday" data-slot="11AM" class="droppable"></td>
+              <td data-day="Friday" data-slot="11AM" class="droppable"></td>
+            </tr>
+            <tr>
+              <td>12:00 - 13:00</td>
+              <td data-day="Monday" data-slot="12PM" class="droppable"></td>
+              <td data-day="Tuesday" data-slot="12PM" class="droppable"></td>
+              <td data-day="Wednesday" data-slot="12PM" class="droppable"></td>
+              <td data-day="Thursday" data-slot="12PM" class="droppable"></td>
+              <td data-day="Friday" data-slot="12PM" class="droppable"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
